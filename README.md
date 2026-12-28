@@ -17,11 +17,11 @@ Before Docker, developers faced several recurring issues:
 - Poor portability → Works on any system
 - Difficult scaling → Easy to scale with orchestration tools
 
-## 📦 Project Overview
+## Project Overview
 
 This project builds a fully functional WordPress site using isolated Docker containers for each core service. It uses Docker Compose for orchestration, enabling reproducibility and modularity. The services communicate over a custom Docker network and persist data using named volumes.
 
-## 🧱 Services and Architecture
+## Services and Architecture
 
 | Service     | Role                                             |
 |-------------|--------------------------------------------------|
@@ -33,7 +33,7 @@ These services are built from custom Dockerfiles based on Debian Linux for minim
 
 I am aware of the existance of .env file in the public repo, this project is just for showcase.
 
-## 🔧 Setup and Usage
+## Setup and Usage
 
 ### 1. clone the repo
 
