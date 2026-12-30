@@ -8,7 +8,7 @@ chmod +x wp-cli.phar
 
 mv wp-cli.phar /usr/local/bin/wp
 
-echo "listen = 9000" >> /etc/php/7.4/fpm/pool.d/www.conf
+echo "listen = 9000" >> /etc/php/8.2/fpm/pool.d/www.conf
 
 cd /var/www/html
 
@@ -20,20 +20,10 @@ wp core install --url=$DOMAIN_NAME --title=$WP_TITLE --admin_user=$WP_ADMIN_NAME
 
 wp user create $WP_USER_NAME $WP_USER_EMAIL --user_pass=$WP_USER_PASSWORD --role=editor --allow-root
 
-wp config set WP_CACHE true --allow-root
-
-wp config set WP_REDIS_HOST rds --allow-root
-
-wp config set WP_REDIS_PORT 6379 --allow-root
-
-wp plugin install redis-cache --activate --allow-root
-
-wp redis enable --allow-root
-
 mkdir -p /run/php
 
 chmod -R 775 /var/www/html
 
 chown -R www-data:www-data /var/www/html
 
-php-fpm7.4 -F
+php-fpm8.2 -F
