@@ -86,7 +86,7 @@ services:
       - phpmyadmin_data:/var/www/phpmyadmin:ro
       - wordpress_data:/var/www/html:ro
       - ./nginx/conf/:/etc/nginx/conf.d:ro
-      - ./nginx/tls/:/etc/nginx/tls:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
     depends_on:
       wpcli:
         condition: service_completed_successfully
